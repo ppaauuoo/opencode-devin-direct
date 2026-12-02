@@ -25,6 +25,29 @@ The plugin registers a `devin-direct` provider using OpenCode's built-in `openai
   `~/.local/share/devin/credentials.toml` (created by `devin auth login`)
 - Node 20+ (OpenCode bundles its own Node runtime)
 
+## Installation
+
+Install a pinned release from GitHub with the OpenCode CLI:
+
+```sh
+opencode plugin add github:ppaauuoo/opencode-devin-direct#v0.1.0
+```
+
+Or add it to the `plugins` array in `opencode.jsonc`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["github:ppaauuoo/opencode-devin-direct#v0.1.0"]
+}
+```
+
+Restart OpenCode or let it reload. Then open `/models` and select **Devin Direct**.
+
+To update, change the tag in the install line to a newer release (for example `#v0.1.1`). A bare `github:ppaauuoo/opencode-devin-direct` entry without a tag stays on the version it first installed, so pin a tag to pick a release on purpose.
+
+To remove it, delete the entry from `opencode.jsonc`, or run `opencode plugin remove` with the same spec.
+
 ## Available models
 
 Each family appears once in `/models`, with configurable effort variants.
