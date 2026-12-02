@@ -1,0 +1,41 @@
+{
+  "name": "opencode-devin-direct",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that exposes Devin/Cognition models as plain OpenAI-compatible LLMs with configurable effort.",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "models.js",
+    "protocol.js",
+    "proxy.js",
+    "wire.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "devin",
+    "cognition",
+    "llm"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ppaauuoo/opencode-devin-direct.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ppaauuoo/opencode-devin-direct/issues"
+  },
+  "homepage": "https://github.com/ppaauuoo/opencode-devin-direct#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/models.test.js"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.3"
+  }
+}
