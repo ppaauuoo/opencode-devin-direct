@@ -34,7 +34,7 @@ export default Plugin.define({
       ...Model.Info.default(providerID, Model.ID.make(entry.id)),
       name: entry.name,
       variants: entry.variants,
-      capabilities: { tools: true, input: ["text"], output: ["text"] },
+      capabilities: { tools: true, input: ["text", "image"], output: ["text"] },
       compatibility: { reasoningField: "reasoning_content", maxTokensField: "max_tokens" },
     }));
 

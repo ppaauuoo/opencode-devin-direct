@@ -131,7 +131,7 @@ Add to `opencode.jsonc` to override defaults:
 - The Devin endpoint (`exa.api_server_pb`) is **undocumented**. It can change with any Desktop/CLI update.
 - No token usage reported — the endpoint doesn't return a usage block.
 - No reasoning replay between turns — thinking signatures are dropped.
-- Image input is not yet supported (text + tool calls only).
+- Image input supports base64 `data:` URLs only. Remote `http(s)` image URLs are dropped.
 
 ## File layout
 

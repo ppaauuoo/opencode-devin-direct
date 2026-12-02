@@ -30,24 +30,34 @@ function getApiKey(config) {
 	return creds.apiKey;
 }
 
+/** Parse an OpenAI image_url part (data URLs only) into the shape protocol.js encodes. */
+function mapImagePart(part) {
+	const url = part.image_url?.url ?? "";
+	const match = /^data:([^;,]+);base64,(.*)$/s.exec(url);
+	if (!match) return null;
+	return { type: "image", mimeType: match[1], base64Data: match[2] };
+}
+
 /**
  * Convert OpenAI messages array to the flat format protocol.js expects.
- * System messages are extracted separately; multimodal content arrays are
- * flattened to text only (image passthrough is a future enhancement).
+ * System messages are extracted separately. User content arrays keep text and
+ * base64 image parts; remote image URLs are dropped.
  */
 function mapMessages(messages) {
 	return messages
 		.filter((m) => m.role !== "system")
 		.flatMap((m) => {
 			if (m.role === "user") {
-				const text =
-					typeof m.content === "string"
-						? m.content
-						: (Array.isArray(m.content) ? m.content : [])
-								.filter((p) => p.type === "text")
-								.map((p) => p.text)
-								.join("\n");
-				return [{ role: "user", content: text }];
+				if (typeof m.content === "string") return [{ role: "user", content: m.content }];
+				const parts = (Array.isArray(m.content) ? m.content : []).flatMap((p) => {
+					if (p.type === "text") return [{ type: "text", text: p.text ?? "" }];
+					if (p.type === "image_url") {
+						const image = mapImagePart(p);
+						return image ? [image] : [];
+					}
+					return [];
+				});
+				return [{ role: "user", content: parts }];
 			}
 			if (m.role === "assistant") {
 				const content = m.content ?? "";
