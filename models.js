@@ -1,6 +1,6 @@
 /** Devin selects reasoning effort by model UID, not by a separate RPC field. */
 export const MODEL_FAMILIES = [
-  { id: "gpt-6-1-sol", name: "GPT-6.1 Sol", efforts: ["low", "medium", "high", "xhigh", "max"] },
+  { id: "gpt-6-2-sol", name: "GPT-6.2 Sol", efforts: ["low", "medium", "high", "xhigh", "max"] },
   { id: "claude-opus-5-5", name: "Claude Opus 5.5", efforts: ["low", "medium", "high", "xhigh", "max"] },
   { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", efforts: ["low", "medium", "high", "xhigh", "max"] },
   { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", efforts: ["low", "medium", "high", "xhigh", "max"] },

@@ -55,7 +55,7 @@ Tier-specific entries are no longer registered in the picker:
 
 | Family | Tiers |
 |---|---|
-| GPT-6.1 Sol | low · medium · high · xhigh · max |
+| GPT-6.2 Sol | low · medium · high · xhigh · max |
 | Claude Opus 5.5 | low · medium · high · xhigh · max |
 | Claude Sonnet 5.5 | low · medium · high · xhigh · max |
 | Claude Haiku 5.5 | low · medium · high · xhigh · max |
@@ -63,7 +63,7 @@ Tier-specific entries are no longer registered in the picker:
 | SWE-2 | medium · high · max |
 | DeepSeek V4.1 Flash | low · high · max |
 
-Pick a model in `/models` → select `Devin Direct` → choose e.g. `GPT-6.1 Sol`, then select an effort variant. If a saved session selected an old tier-specific ID, reselect the family and its effort variant.
+Pick a model in `/models` → select `Devin Direct` → choose e.g. `GPT-6.2 Sol`, then select an effort variant. If a saved session selected an old tier-specific ID, reselect the family and its effort variant.
 
 ## Effort / thinking
 
